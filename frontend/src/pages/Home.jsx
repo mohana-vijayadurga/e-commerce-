@@ -1,14 +1,16 @@
+import { useState } from "react";
 import Navbar from "../components/Navbar";
 import ProductCard from "../components/ProductCard";
 
 function Home() {
+  const [cart, setCart] = useState([]);
+
   const products = [
     {
       name: "Dell Inspiron 15",
       price: "₹45,990",
       image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
     },
-   
     {
       name: "Lenovo IdeaPad Slim 3",
       price: "₹43,990",
@@ -51,19 +53,25 @@ function Home() {
     },
   ];
 
+  const addToCart = (product) => {
+    setCart([...cart, product]);
+    alert(`${product.name} added to cart`);
+  };
+
   return (
     <>
       <Navbar />
 
       <div style={{ textAlign: "center", marginTop: "20px" }}>
-        <h2>Welcome to Mohana E-Commerce Store</h2>
+        <h1>Welcome to E-Commerce Store</h1>
         <h3>Top Laptop Collection</h3>
+        <h2>🛒 Cart Items: {cart.length}</h2>
       </div>
 
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+          gridTemplateColumns: "repeat(2, 1fr)",
           gap: "20px",
           padding: "20px",
         }}
@@ -74,6 +82,7 @@ function Home() {
             name={product.name}
             price={product.price}
             image={product.image}
+            onAddToCart={() => addToCart(product)}
           />
         ))}
       </div>
