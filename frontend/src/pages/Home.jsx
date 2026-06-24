@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import ProductCard from "../components/ProductCard";
 
 function Home() {
+  const navigate = useNavigate();
   const [cart, setCart] = useState([]);
 
   const products = [
@@ -65,7 +67,23 @@ function Home() {
       <div style={{ textAlign: "center", marginTop: "20px" }}>
         <h1>Welcome to E-Commerce Store</h1>
         <h3>Top Laptop Collection</h3>
+
         <h2>🛒 Cart Items: {cart.length}</h2>
+
+        <button
+          onClick={() => navigate("/cart")}
+          style={{
+            padding: "10px 20px",
+            backgroundColor: "green",
+            color: "white",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+            marginBottom: "20px",
+          }}
+        >
+          Go To Cart
+        </button>
       </div>
 
       <div
